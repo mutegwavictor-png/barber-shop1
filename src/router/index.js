@@ -10,6 +10,20 @@ const router = createRouter({
       component: HomeView,
     },
     {
+      path: '/store/dashboard',
+      name: 'dashboard',
+      components: {
+        dashboard: () => import('../views/dashboardView.vue'),
+      },
+    },
+    {
+      path: '/store/appointments',
+      name: 'appointments',
+      components: {
+        dashboard: () => import('../views/AppointmentsView.vue'),
+      },
+    },
+    {
       path: '/about',
       name: 'about',
       // route level code-splitting

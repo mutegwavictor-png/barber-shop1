@@ -1,92 +1,146 @@
 <script setup>
-import { ref, computed } from 'vue'
-
-const barbershops = [
-  { id: 1, place: 'thika', phonenumber: '0732123123' },
-  { id: 2, place: 'kisumu', phonenumber: '0732123123' },
-  { id: 3, place: 'mombasa', phonenumber: '0732123123' },
-  { id: 4, place: 'nairobi', phonenumber: '0732123123' },
-  { id: 5, place: 'Nakuru', phonenumber: '0732123123' },
-  { id: 6, place: 'kampala', phonenumber: '0732123123' },
-]
-
-const searchQuery = ref('')
-
-const filteredBarbershops = computed(() => {
-  return barbershops.filter((shop) =>
-    shop.place.toLowerCase().includes(searchQuery.value.toLowerCase()),
-  )
-})
+import { RouterView, RouterLink, useRoute } from 'vue-router'
+const route = useRoute()
 </script>
 
 <template>
-  <h1>Barbershops</h1>
-  <input
-    v-model="searchQuery"
-    type="text"
-    name="search"
-    id="search"
-    placeholder="Search locations..."
-    class="search"
-  />
-  <div class="grid-container">
-    <div v-for="shop in filteredBarbershops" :key="shop.id" class="location">
-      <p><strong>ID:</strong> {{ shop.id }}</p>
-      <p><strong>Location:</strong> {{ shop.place }}</p>
-      <p><strong>Phone:</strong> {{ shop.phonenumber }}</p>
-    </div>
+  <div class="old-dashboard-layout">
+    <nav class="sidebar">
+      <div class="logo">
+        <span class="icon">✂️</span>
+        <span class="text">BarberHub</span>
+      </div>
+      <ul class="nav-links">
+        <li :class="{ active: route.name === 'dashboard' }">
+          <RouterLink to="/store/dashboard">Dashboard</RouterLink>
+        </li>
+        <li :class="{ active: route.name === 'appointments' }">
+          <RouterLink to="/store/appointments">Appointments</RouterLink>
+        </li>
+        <li :class="{ active: route.name === 'settings' }">
+          <a href="#">Settings</a>
+        </li>
+      </ul>
+    </nav>
+
+    <main class="main-content">
+      <header class="top-header">
+        <h2>{{ route.name === 'appointments' ? 'Appointments' : 'Dashboard' }}</h2>
+        <div class="user-profile">
+          <span>Admin</span>
+          <div class="avatar"></div>
+        </div>
+      </header>
+      <div class="content-area">
+        <router-view name="dashboard" />
+      </div>
+    </main>
   </div>
 </template>
 
-<style scoped>
-.search {
-  width: 100%;
-  max-width: 400px;
-  padding: 12px 20px;
-  margin: 20px 0;
-  border: 2px solid #e0e0e0;
-  border-radius: 25px;
-  font-size: 1rem;
-  transition:
-    border-color 0.3s,
-    box-shadow 0.3s;
-  outline: none;
+<style>
+:root {
+  --primary-color: #2563eb;
+  --bg-color: #f8fafc;
+  --sidebar-bg: #1e293b;
+  --text-color: #1e293b;
+  --card-bg: #ffffff;
 }
 
-.search:focus {
-  border-color: #3498db;
-  box-shadow: 0 0 8px rgba(52, 152, 219, 0.2);
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
 }
 
-.grid-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 25px;
-  padding: 20px 0;
+.old-dashboard-layout {
+  display: flex;
+  min-height: 100vh;
 }
 
-.location {
-  background-color: #ffffff;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
-  border: 1px solid #f0f0f0;
+.sidebar {
+  width: 260px;
+  background-color: var(--sidebar-bg);
+  color: white;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
 }
 
-.location:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 3rem;
+  padding: 0 1rem;
 }
 
-.location p {
-  margin: 8px 0;
-  color: #2c3e50;
+.nav-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
-.location strong {
-  color: #34495e;
+.nav-links li {
+  margin-bottom: 0.5rem;
+}
+
+.nav-links a {
+  color: #94a3b8;
+  text-decoration: none;
+  display: block;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.nav-links li.active a,
+.nav-links a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.top-header {
+  height: 70px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.top-header h2 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  background: #e2e8f0;
+  border-radius: 50%;
+}
+
+.content-area {
+  padding: 2rem;
+  overflow-y: auto;
+  flex: 1;
 }
 </style>
